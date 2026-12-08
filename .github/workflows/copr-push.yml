@@ -12,6 +12,8 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha1
     outputs:
       packages: ${{ steps.changed.outputs.packages }}
     steps:
@@ -39,6 +41,8 @@ jobs:
 
   submit:
     needs: discover
+    env:
+      GIT_DEFAULT_HASH: sha1
     if: ${{ needs.discover.outputs.packages != '{"include":[]}' }}
     runs-on: ubuntu-latest
     container:
