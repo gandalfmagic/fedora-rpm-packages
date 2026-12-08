@@ -11,8 +11,6 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    env:
-      GIT_DEFAULT_HASH: sha256
     container:
       image: quay.io/fedora/fedora:latest
     steps:
@@ -25,9 +23,7 @@ jobs:
         run: python3 scripts/package-matrix.py --check
       - name: Validate COPR configuration
         run: |
-          test -f copr/packages.yaml
-          test -f copr/copr-cli.conf.template
-          test "$(python3 scripts/package-matrix.py --format json | wc -c)" -gt 2
+          test "$(python3 scripts/package-matrix.py | wc -c)" -gt 2
       - name: Check for generated RPM artifacts
         run: |
           test -z "$(find . -type f -name '*.rpm' -print -quit)"

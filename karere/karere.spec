@@ -17,6 +17,7 @@ BuildRequires:  blueprint-compiler
 BuildRequires:  cargo
 BuildRequires:  cmake
 BuildRequires:  atk-devel
+BuildRequires:  at-spi2-atk
 BuildRequires:  at-spi2-core-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc-c++

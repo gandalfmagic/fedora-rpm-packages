@@ -61,13 +61,9 @@ copr-cli create fedora-rpm-packages \
 Configure `~/.config/copr` using an API token downloaded from the COPR API page. Do not
 commit this file or add its contents to GitHub Actions logs.
 
-The package inventory is in `copr/packages.yaml`. GitHub Actions submits SCM builds after
-changes to `main` and tagged releases. COPR webhooks remain the recommended automatic
-rebuild path because they rebuild the affected SCM package directly.
-
-After a GitHub repository and COPR project exist, configure the GitHub webhook using the
-COPR integration URL shown in the project Settings / Integrations page. Select push events
-and tag push events.
+The package inventory is generated from directories containing `.spec` files by
+`scripts/package-matrix.py`. GitHub Actions submits changed package SCM builds after a
+pull request is merged into `main`. GitHub Actions does not handle tag releases.
 
 Install the published repository:
 
