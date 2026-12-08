@@ -60,7 +60,6 @@ This package provides the Python 3 certifi library.
 # Remove bundled Root Certificates collection
 rm -rf certifi/*.pem
 
-
 %generate_buildrequires
 %pyproject_buildrequires
 
