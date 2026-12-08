@@ -108,8 +108,8 @@ install -Dm644 "%{_builddir}/cef/%{cef_dir}/LICENSE.txt" \
 %{_datadir}/metainfo/io.github.tobagin.karere.metainfo.xml
 
 %changelog
-* Sun Nov 08 2026 Yuri <yuri@localhost> - 4.3.5-2
+* Sun Nov 08 2026 Yuri Bugelli <yuri@yuribugelli.i> - 4.3.5-2
 - Exclude CEF build cache and SDK sources from the runtime package
 
-* Sun Nov 08 2026 Yuri <yuri@localhost> - 4.3.5-1
+* Sun Nov 08 2026 Yuri Bugelli <yuri@yuribugelli.i> - 4.3.5-1
 - Initial RPM package

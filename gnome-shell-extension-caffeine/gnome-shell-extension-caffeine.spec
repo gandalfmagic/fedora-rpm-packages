@@ -2,7 +2,7 @@
 
 Name:		gnome-shell-extension-caffeine
 Version:	61
-Release:	0.1
+Release:  1%{?dist}
 Summary:	Disable the screen saver and auto suspend in gnome shell
 
 # Automatically converted from old format: GPLv2 - review is highly recommended.
@@ -59,4 +59,5 @@ popd
 %{_datadir}/glib-2.0/schemas/org.gnome.shell.extensions.caffeine.gschema.xml
 
 %changelog
-%autochangelog
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 61-1
+- Initial package

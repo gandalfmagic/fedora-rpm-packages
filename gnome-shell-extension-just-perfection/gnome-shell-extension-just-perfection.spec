@@ -3,8 +3,7 @@
 
 Name:           gnome-shell-extension-%{extension}
 Version:        37.0
-#Release:        %autorelease
-Release:        0.1
+Release:        1%{?dist}
 BuildArch:      noarch
 Summary:        GNOME Shell extension to change behavior and disable UI elements
 License:        GPL-3.0-only

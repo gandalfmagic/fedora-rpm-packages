@@ -26,13 +26,13 @@ Validate package discovery and spec parsing:
 Build one package:
 
 ```bash
-./build-rpm.sh ./joplin
+./build-rpm.sh ./gdm-settings
 ```
 
 Pass RPM macros to spectool, build dependencies, and rpmbuild:
 
 ```bash
-./build-rpm.sh ./joplin --vars isTestBuild=0,isPreReleaseVersion=0
+./build-rpm.sh ./package-directory --vars MACRO_NAME=value
 ```
 
 Local builds persist in `PACKAGE/rpmbuild/`; all generated RPM files and build directories

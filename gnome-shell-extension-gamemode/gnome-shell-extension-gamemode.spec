@@ -3,7 +3,7 @@
 
 Name:           gnome-shell-extension-gamemode
 Version:        23
-Release:        0.1
+Release:        1%{?dist}
 Summary:        GameMode integration for GNOME Shell
 License:        LGPL-2.1-only
 URL:            https://github.com/trsnaqe/gamemode-shell-extension
@@ -47,4 +47,5 @@ cp %{SOURCE0} .
 %{_datadir}/glib-2.0/schemas/org.gnome.shell.extensions.%{extension}.gschema.xml
 
 %changelog
-%autochangelog
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 23-1
+- Initial package
