@@ -3,14 +3,13 @@
 
 Name: gnome-shell-extension-appindicator
 Version: 66
-%forgemeta
 Release: 1%{?dist}
 Summary: AppIndicator/KStatusNotifierItem support for GNOME Shell
 BuildArch: noarch
 
 License: GPL-2.0-only
 URL: %{forgeurl}
-Source0: %{forgesource}
+Source0: https://github.com/ubuntu/gnome-shell-extension-appindicator/archive/refs/tags/v%{version}.tar.gz#/gnome-shell-extension-appindicator-%{version}.tar.gz
 
 BuildRequires: gettext
 BuildRequires: glib2
@@ -36,7 +35,7 @@ You can use gnome-tweaks (additional package) or run in terminal:
 
 
 %prep
-%forgeautosetup -p1
+%autosetup -n gnome-shell-extension-appindicator-%{version} -p1
 jq '.version = %{version} | ."version-name" = "%{version}"' \
     metadata.json > metadata.tmp && mv metadata.tmp metadata.json
 
