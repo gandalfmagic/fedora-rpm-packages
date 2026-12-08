@@ -21,21 +21,12 @@ jobs:
     container:
       image: quay.io/fedora/fedora:latest
     steps:
-      - name: Install Git and COPR CLI
-        run: dnf -y install git copr-cli
+      - name: Install COPR CLI
+        run: dnf -y install copr-cli
 
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Detect changed files
-        id: changes
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
-        with:
-          list-files: json
-          filters: |
-            changed:
-              - '**'
 
       - name: Configure COPR credentials
         env:
@@ -50,16 +41,51 @@ jobs:
         env:
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
           GITHUB_BRANCH: ${{ github.ref_name }}
-          CHANGED_FILES: ${{ steps.changes.outputs.changed_files }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 <<'PY'
           import json
           import os
           import subprocess
+          import urllib.request
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+              event = json.load(event_file)
+
+          before = event["before"]
+          head = event["after"]
+          changed = set()
+
+          if before.strip("0") == "":
+              for commit in event.get("commits", []):
+                  for field in ("added", "removed", "modified"):
+                      changed.update(commit.get(field, []))
+          else:
+              compare_url = (
+                  "https://api.github.com/repos/"
+                  + os.environ["GITHUB_REPOSITORY"]
+                  + "/compare/"
+                  + before
+                  + "..."
+                  + head
+              )
+              request = urllib.request.Request(
+                  compare_url,
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  },
+              )
+              with urllib.request.urlopen(request) as response:
+                  compare = json.load(response)
+              for file in compare.get("files", []):
+                  changed.add(file["filename"])
 
           changed = {
               filename.split("/", 1)[0]
-              for filename in json.loads(os.environ["CHANGED_FILES"])
+              for filename in changed
               if "/" in filename
           }
 

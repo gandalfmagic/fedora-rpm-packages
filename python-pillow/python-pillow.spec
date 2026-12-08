@@ -58,6 +58,7 @@ BuildRequires:  python%{python3_pkgversion}-sphinx_rtd_theme
 BuildRequires:  python%{python3_pkgversion}-sphinx-removed-in
 %endif
 
+
 %if %{with mingw}
 BuildRequires:  mingw32-filesystem
 BuildRequires:  mingw32-gcc
