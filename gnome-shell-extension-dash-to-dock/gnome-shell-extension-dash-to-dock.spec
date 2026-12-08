@@ -1,7 +1,7 @@
 %global extdir      %{_datadir}/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com
 %global gschemadir  %{_datadir}/glib-2.0/schemas
 
-%global giturl https://github.com/micheleg/dash-to-dock
+%global giturl https://github.com/ubuntu/dash-to-dock
 
 Name:           gnome-shell-extension-dash-to-dock
 Version:        111
@@ -10,11 +10,7 @@ Summary:        Dock for the Gnome Shell by micxgx@gmail.com
 
 License:        GPL-2.0-or-later
 URL:            https://github.com/micheleg/dash-to-dock
-%if 0%{?commit:1}
-Source0:        %{giturl}/archive/%{commit}.tar.gz
-%else
-Source0:        %{giturl}/archive/extensions.gnome.org-v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-%endif
+Source0:        %{giturl}/archive/refs/tags/extensions.gnome.org-v%{version}.tar.gz#/dash-to-dock-%{version}.tar.gz
 Source1:        stylesheet.css
 
 BuildArch:      noarch
@@ -41,11 +37,7 @@ to leave the desktop view.
 
 
 %prep
-%if 0%{?commit:1}
-%autosetup -n dash-to-dock-%{commit} -p 1
-%else
 %autosetup -n dash-to-dock-extensions.gnome.org-v%{version} -p 1
-%endif
 
 %if 0%{?rhel}
 # pre-generated stylesheet; use `make stylesheet.css` to update
