@@ -18,7 +18,7 @@ jobs:
       - name: Install validation tools
         run: dnf -y install python3 rpm-build rpmdevtools bash curl
       - name: Check Bash syntax
-        run: bash -n build-rpm.sh scripts/copr-get-srpm.sh
+        run: bash -n scripts/build-rpm.sh scripts/copr-get-srpm.sh
       - name: Validate package matrix
         run: python3 scripts/package-matrix.py --check
       - name: Validate COPR configuration

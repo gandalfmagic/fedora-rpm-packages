@@ -9,6 +9,7 @@ readonly SCRIPT_NAME="${0##*/}"
 readonly RPM_IMAGE="${RPM_IMAGE:-fedora-rpmbuild}"
 readonly SCRIPT_PATH=$(realpath "$0")
 readonly SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
+readonly REPO_ROOT=$(dirname "$SCRIPT_DIR")
 
 usage() {
   cat <<EOF
@@ -192,7 +193,7 @@ main() {
 
   parse_arguments "$@"
   if [[ $action == list ]]; then
-    python3 "$SCRIPT_DIR/scripts/package-matrix.py" --format json
+    python3 "$REPO_ROOT/scripts/package-matrix.py" --format json
     return
   fi
 
@@ -203,7 +204,7 @@ main() {
       fail 'docker is required'
     docker info >/dev/null 2>&1 ||
       fail 'Docker daemon is unavailable'
-    python3 "$SCRIPT_DIR/scripts/package-matrix.py" --check
+    python3 "$REPO_ROOT/scripts/package-matrix.py" --check
     return
   fi
 
