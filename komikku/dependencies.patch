@@ -1,0 +1,337 @@
+diff --git a/flatpak/python3-colorthief.json b/flatpak/python3-colorthief.json
+deleted file mode 100644
+index fd296b3..0000000
+--- a/flatpak/python3-colorthief.json
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{
+-    "name": "python3-colorthief",
+-    "buildsystem": "simple",
+-    "build-commands": [
+-        "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"colorthief\" --no-build-isolation"
+-    ],
+-    "sources": [
+-        {
+-            "type": "file",
+-            "url": "https://files.pythonhosted.org/packages/56/18/be03b7058e65f9df479b14e7af4e73945ce311e07aaad45cf2536e14791a/colorthief-0.2.1-py2.py3-none-any.whl",
+-            "sha256": "b04fc8ce5cf9c888768745e29cb19b7b688d5711af6fba26e8057debabec56b9"
+-        }
+-    ]
+-}
+\ No newline at end of file
+diff --git a/flatpak/python3-file-magic.json b/flatpak/python3-file-magic.json
+new file mode 100644
+index 0000000..e1d362e
+--- /dev/null
++++ b/flatpak/python3-file-magic.json
+@@ -0,0 +1,14 @@
++{
++    "name": "python3-file-magic",
++    "buildsystem": "simple",
++    "build-commands": [
++        "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"file-magic\" --no-build-isolation"
++    ],
++    "sources": [
++        {
++            "type": "file",
++            "url": "https://files.pythonhosted.org/packages/bd/13/de7c05b7b64f4e41cca7385642884490e2fa704dc1e695d1429119caa9c2/file_magic-0.4.1-py3-none-any.whl",
++            "sha256": "cb9496a1656baf75cadd771479f63b53081095e968d0be72b9b7a7ed538e4fb8"
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/flatpak/python3-modern_colorthief.json b/flatpak/python3-modern_colorthief.json
+new file mode 100644
+index 0000000..0e780a0
+--- /dev/null
++++ b/flatpak/python3-modern_colorthief.json
+@@ -0,0 +1,21 @@
++{
++    "name": "python3-modern_colorthief",
++    "buildsystem": "simple",
++    "build-commands": [
++        "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"modern_colorthief\" --no-build-isolation"
++    ],
++    "sources": [
++        {
++            "type": "file",
++            "url": "https://files.pythonhosted.org/packages/09/14/0ae8e373f5a00450299657ab50b1aea0df7b50406b709f0de28487c3d99f/modern_colorthief-0.3.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
++            "sha256": "84631403a6457809b956e1e5aed96bf6ae12f93e23b3c50a2a74f5bc56b861c4",
++            "only-arches": ["x86_64"]
++        },
++        {
++            "type": "file",
++            "url": "https://files.pythonhosted.org/packages/cb/8b/aad29599a15ba8d6b87bbf942c31401444999b5a14f099959effbab4c7d5/modern_colorthief-0.3.0-cp314-cp314-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
++            "sha256": "7265bd5e102b9dda94ee369fabb39d2c6f2fe770d74bb83c3526d71eaf137f8b",
++            "only-arches": ["aarch64"]
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/flatpak/python3-python-magic.json b/flatpak/python3-python-magic.json
+deleted file mode 100644
+index a749a46..0000000
+--- a/flatpak/python3-python-magic.json
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{
+-    "name": "python3-python-magic",
+-    "buildsystem": "simple",
+-    "build-commands": [
+-        "pip3 install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"python-magic\" --no-build-isolation"
+-    ],
+-    "sources": [
+-        {
+-            "type": "file",
+-            "url": "https://files.pythonhosted.org/packages/6c/73/9f872cb81fc5c3bb48f7227872c28975f998f3e7c2b1c16e95e6432bbb90/python_magic-0.4.27-py2.py3-none-any.whl",
+-            "sha256": "c212960ad306f700aa0d01e5d7a325d20548ff97eb9920dcd29513174f0294d3"
+-        }
+-    ]
+-}
+\ No newline at end of file
+diff --git a/komikku/debug_info.py b/komikku/debug_info.py
+index 8cae3e1..2c6adda 100644
+--- a/komikku/debug_info.py
++++ b/komikku/debug_info.py
+@@ -124,7 +124,8 @@ class DebugInfo:
+         info += f'- Adwaita: {Adw.get_major_version()}.{Adw.get_minor_version()}.{Adw.get_micro_version()}\n'
+         info += f'- WebKitGTK: {WebKit.get_major_version()}.{WebKit.get_minor_version()}.{WebKit.get_micro_version()}\n'
+         info += f'- Soup: {Soup.get_major_version()}.{Soup.get_minor_version()}.{Soup.get_micro_version()}\n'
+-        info += f'- Magic: {magic.version()}\n'
++        magic_version = magic.version() if hasattr(magic, 'version') else 'N/A'
++        info += f'- Magic: {magic_version}\n'
+         info += '\n'
+
+         info += 'System:\n'
+diff --git a/komikku/models/database/mangas.py b/komikku/models/database/mangas.py
+index 99627fa..6fa532d 100644
+--- a/komikku/models/database/mangas.py
++++ b/komikku/models/database/mangas.py
+@@ -12,7 +12,7 @@ from pathlib import Path
+ import shutil
+ import time
+
+-from colorthief import ColorThief
++from modern_colorthief import get_palette
+ from PIL import Image
+ from PIL import ImageFilter
+ from PIL import ImageStat
+@@ -135,7 +135,7 @@ class Manga:
+                 if '@define-color' not in data:
+                     return data
+
+-        palette = ColorThief(cover_path).get_palette(color_count=2, quality=1)[:2]
++        palette = get_palette(cover_path, color_count=2, quality=1)[:2]
+         if len(palette) != 2:
+             # Single color image?
+             return None
+diff --git a/komikku/utils.py b/komikku/utils.py
+index 35dcb74..98f596c 100644
+--- a/komikku/utils.py
++++ b/komikku/utils.py
+@@ -18,7 +18,6 @@ import re
+ import subprocess
+ import traceback
+
+-from colorthief import ColorThief
+ import gi
+ try:
+     from jxlpy import JXLImagePlugin  # noqa: F401
+@@ -28,6 +27,7 @@ except ModuleNotFoundError:
+     except ModuleNotFoundError:
+         pass
+ import magic
++from modern_colorthief import get_color
+ from PIL import Image
+ from PIL.ImageColor import colormap
+ from PIL.ImageColor import getrgb
+@@ -124,7 +124,7 @@ def convert_and_resize_image(buffer, width, height, keep_aspect_ratio=True, domi
+
+             new_ratio = height / width
+
+-            new_img = Image.new(img.mode, (old_width, int(old_width * new_ratio)), ColorThief(io_buffer).get_color())
++            new_img = Image.new(img.mode, (old_width, int(old_width * new_ratio)), get_color(io_buffer))
+             new_img.paste(img, (0, (int(old_width * new_ratio) - old_height) // 2))
+             new_img.thumbnail((width, height), Image.LANCZOS)
+         else:
+@@ -168,15 +168,18 @@ def get_buffer_mime_type(buffer):
+     :return: The detected MIME type, empty string otherwise
+     :rtype: str
+     """
++    if not buffer:
++        return ''
++
+     try:
+-        # Using python-magic module: https://github.com/ahupp/python-magic
+-        mime_type = magic.from_buffer(buffer[:128], mime=True)  # noqa: TC300
++        # Using python3-file-magic module
++        mime_type = magic.detect_from_content(buffer[:128]).mime_type  # noqa: TC300
+     except Exception:
+         mime_type = ''
+
+     # Dirty hack: fileformat detector is broken with libmagic 547
+     # Known formats that cause problems: WebP
+-    version = magic.version()
++    version = getattr(magic, 'version', lambda: None)()
+     if version == 547 and mime_type == 'application/octet-stream':
+         logger.debug('Failed to detect image file format! libmagic %d is broken?', version)
+         mime_type = 'image/webp'
+@@ -251,9 +254,12 @@ def get_file_mime_type(path):
+     :return: The detected MIME type, empty string otherwise
+     :rtype: str
+     """
++    if not os.path.exists(path):
++        return ''
++
+     try:
+-        # Using python-magic module: https://github.com/ahupp/python-magic
+-        return magic.from_file(path, mime=True)  # noqa: TC300
++        # Using python3-file-magic module
++        return magic.detect_from_filename(path).mime_type  # noqa: TC300
+     except Exception:
+         return ''
+
+diff --git a/requirements.txt b/requirements.txt
+index b180b93..8bf786a 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -5,19 +5,20 @@
+ beautifulsoup4
+ brotli >= 1.2.0
+ colorlog
+-colorthief
+ dateparser >= 1.1.6
+ ebooklib >= 0.20
+ emoji
++file-magic
++
+ keyring >= 21.6.0
+ lxml >= 5.2.1
++modern_colorthief
+ natsort
+ piexif
+ pillow >= 11.3.0
+ PyGObject
+ PyJWT >= 2.10.1
+ pypdf >= 6.7.3
+-python-magic
+ pytesseract >= 0.3.13
+ rarfile
+ requests >= 2.32.4
+diff --git a/tests/test_color_extraction.py b/tests/test_color_extraction.py
+new file mode 100644
+index 0000000..da77807
+--- /dev/null
++++ b/tests/test_color_extraction.py
+@@ -0,0 +1,61 @@
++# SPDX-FileCopyrightText: 2026 Contributors to Komikku
++#
++# SPDX-License-Identifier: GPL-3.0-or-later
++
++import io
++import os
++import tempfile
++from unittest.mock import patch
++from unittest.mock import PropertyMock
++
++from PIL import Image
++
++from komikku.models.database.mangas import Manga
++from komikku.utils import convert_and_resize_image
++
++
++def test_convert_and_resize_image_dominant_color():
++    buf = io.BytesIO()
++    # Create an image wider than tall so aspect ratio adjustment triggers dominant color extraction
++    img = Image.new('RGB', (200, 100), (220, 30, 60))
++    img.save(buf, format='JPEG')
++    data = buf.getvalue()
++
++    converted = convert_and_resize_image(data, 100, 150, keep_aspect_ratio=True)
++    assert converted is not None
++
++    with io.BytesIO(converted) as res_io:
++        res_img = Image.open(res_io)
++        assert res_img.size == (100, 150)
++
++
++def test_manga_backdrop_colors_css():
++    with tempfile.TemporaryDirectory() as tmpdir:
++        cover_path = os.path.join(tmpdir, 'cover.jpg')
++        img = Image.new('RGB', (100, 100), (255, 0, 0))
++        for y in range(50):
++            for x in range(100):
++                img.putpixel((x, y), (0, 0, 255))
++        img.save(cover_path, format='JPEG')
++
++        with patch.object(Manga, 'path', new_callable=PropertyMock, return_value=tmpdir):
++            manga = Manga()
++            css = manga.backdrop_colors_css
++            assert css is not None
++            assert ':root {' in css
++            assert '--backdrop-background-color-0:' in css
++            assert '--backdrop-background-color-1:' in css
++            assert '--backdrop-background-color-2: var(--window-bg-color);' in css
++
++
++def test_manga_backdrop_colors_css_single_color():
++    with tempfile.TemporaryDirectory() as tmpdir:
++        cover_path = os.path.join(tmpdir, 'cover.jpg')
++        img = Image.new('RGB', (50, 50), (255, 255, 255))
++        img.save(cover_path, format='JPEG')
++
++        with patch.object(Manga, 'path', new_callable=PropertyMock, return_value=tmpdir):
++            manga = Manga()
++            css = manga.backdrop_colors_css
++            # Single color images return None because len(palette) != 2
++            assert css is None
+diff --git a/tests/test_mime_type.py b/tests/test_mime_type.py
+new file mode 100644
+index 0000000..0363535
+--- /dev/null
++++ b/tests/test_mime_type.py
+@@ -0,0 +1,44 @@
++# SPDX-FileCopyrightText: 2026 Contributors to Komikku
++#
++# SPDX-License-Identifier: GPL-3.0-or-later
++
++import tempfile
++import types
++from unittest.mock import MagicMock
++from unittest.mock import patch
++
++from komikku.debug_info import DebugInfo
++from komikku.utils import get_buffer_mime_type
++from komikku.utils import get_file_mime_type
++
++
++def test_get_buffer_mime_type():
++    # JPEG magic bytes
++    jpeg_bytes = b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x01\x00H\x00H\x00\x00'
++    assert get_buffer_mime_type(jpeg_bytes) == 'image/jpeg'
++
++    # PNG magic bytes
++    png_bytes = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'
++    assert get_buffer_mime_type(png_bytes) == 'image/png'
++
++    # Empty buffer
++    assert get_buffer_mime_type(b'') == ''
++
++
++def test_get_file_mime_type():
++    png_bytes = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'
++    with tempfile.NamedTemporaryFile(suffix='.png') as f:
++        f.write(png_bytes)
++        f.flush()
++        assert get_file_mime_type(f.name) == 'image/png'
++
++    # Non-existent file
++    assert get_file_mime_type('/non/existent/file.bin') == ''
++
++
++def test_debug_info_magic_without_version():
++    dummy_magic = types.ModuleType('magic')
++    with patch('komikku.debug_info.magic', dummy_magic):
++        d = DebugInfo(MagicMock())
++        info = d.generate()
++        assert '- Magic: N/A\n' in info

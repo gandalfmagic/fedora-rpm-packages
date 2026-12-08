@@ -1,0 +1,10 @@
+[copr-cli]
+copr_url = https://copr.fedorainfracloud.org
+
+# Set these values by creating the project in COPR.
+# Project owner: gandalfmagic
+# Project name: fedora-rpm-packages
+# Chroots:
+#   fedora-rawhide-x86_64
+#   fedora-43-x86_64
+#   fedora-42-x86_64

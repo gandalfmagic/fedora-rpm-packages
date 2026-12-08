@@ -1,0 +1,8 @@
+/.vscode/
+/BUILD/
+/RPMS/
+/SOURCES/
+/SPECS/
+/SRPMS/
+*.rpm
+just-perfection-*.tar.gz

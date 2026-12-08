@@ -1,0 +1,54 @@
+name: Submit release packages to COPR
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: copr-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.matrix.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        run: |
+          echo "packages=$(python3 scripts/package-matrix.py --format github)" >> "$GITHUB_OUTPUT"
+
+  submit:
+    needs: discover
+    runs-on: ubuntu-latest
+    container:
+      image: quay.io/fedora/fedora:latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+      - name: Install COPR CLI
+        run: dnf -y install copr-cli
+      - name: Configure COPR credentials
+        env:
+          COPR_API_TOKEN_FILE: ${{ secrets.COPR_API_TOKEN_FILE }}
+        run: |
+          test -n "$COPR_API_TOKEN_FILE"
+          mkdir -p ~/.config
+          printf '%s' "$COPR_API_TOKEN_FILE" > ~/.config/copr
+          chmod 600 ~/.config/copr
+      - name: Submit immutable tagged package
+        run: |
+          python3 scripts/copr-submit.py \
+            --project gandalfmagic/fedora-rpm-packages \
+            --clone-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" \
+            --branch "${GITHUB_REF_NAME}" \
+            --spec "${{ matrix.spec }}" \
+            --package "${{ matrix.name }}" \
+            --nowait
