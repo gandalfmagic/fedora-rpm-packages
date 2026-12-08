@@ -40,9 +40,12 @@ packages:
   - name: komikku
     subdir: komikku
     spec: komikku.spec
-  - name: python-certifi
-    subdir: python-certifi
+  - name: python3-certify
+    subdir: python3-certify
     spec: python-certifi.spec
+  - name: python3-pillow
+    subdir: python3-pillow
+    spec: python-pillow.spec
   - name: smartgit
     subdir: smartgit
     spec: smartgit.spec
