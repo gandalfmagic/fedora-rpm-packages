@@ -1,0 +1,68 @@
+name: Submit changed packages to COPR
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: copr-push-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.changed.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: changed
+        run: |
+          changed=$(git diff --name-only HEAD^ HEAD | cut -d/ -f1 | sort -u)
+          packages=$(python3 - "$changed" <<'PY'
+          import json
+          import subprocess
+          import sys
+          changed = set(filter(None, sys.argv[1].splitlines()))
+          all_packages = json.loads(subprocess.check_output(
+              ["python3", "scripts/package-matrix.py", "--format", "github"],
+              text=True,
+          ))["include"]
+          selected = [item for item in all_packages if item["directory"] in changed]
+          print(json.dumps({"include": selected}, sort_keys=True), end="")
+          PY
+          )
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+
+  submit:
+    needs: discover
+    if: ${{ needs.discover.outputs.packages != '{"include":[]}' }}
+    runs-on: ubuntu-latest
+    container:
+      image: quay.io/fedora/fedora:latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install COPR CLI
+        run: dnf -y install copr-cli
+      - name: Configure COPR credentials
+        env:
+          COPR_API_TOKEN_FILE: ${{ secrets.COPR_API_TOKEN_FILE }}
+        run: |
+          test -n "$COPR_API_TOKEN_FILE"
+          mkdir -p ~/.config
+          printf '%s' "$COPR_API_TOKEN_FILE" > ~/.config/copr
+          chmod 600 ~/.config/copr
+      - name: Submit package
+        run: |
+          python3 scripts/copr-submit.py \
+            --project gandalfmagic/fedora-rpm-packages \
+            --clone-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" \
+            --branch "${GITHUB_REF_NAME}" \
+            --spec "${{ matrix.spec }}" \
+            --package "${{ matrix.name }}" \
+            --nowait

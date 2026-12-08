@@ -1,0 +1,31 @@
+name: Validate RPM packages
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: rpm-pr-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    container:
+      image: quay.io/fedora/fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install validation tools
+        run: dnf -y install python3 rpm-build rpmdevtools bash curl
+      - name: Check Bash syntax
+        run: bash -n build-rpm.sh scripts/copr-get-srpm.sh
+      - name: Validate package matrix
+        run: python3 scripts/package-matrix.py --check
+      - name: Validate COPR configuration
+        run: |
+          test -f copr/packages.yaml
+          test -f copr/copr-cli.conf.template
+          test "$(python3 scripts/package-matrix.py --format json | wc -c)" -gt 2
+      - name: Check for generated RPM artifacts
+        run: |
+          test -z "$(find . -type f -name '*.rpm' -print -quit)"

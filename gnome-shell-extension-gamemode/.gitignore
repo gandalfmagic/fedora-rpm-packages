@@ -1,0 +1,8 @@
+/.vscode/
+/BUILD/
+/RPMS/
+/SOURCES/
+/SPECS/
+/SRPMS/
+*.rpm
+/gamemode-extension-*.tar.gz

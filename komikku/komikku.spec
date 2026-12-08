@@ -1,0 +1,138 @@
+%global appname Komikku
+%global uuid    info.febvre.%{appname}
+%global gtk4_version        4.18
+%global libadwaita_version  1.8
+%global pure_protobuf_version 2.0.0
+
+Name:           komikku
+Version:        51.6.0
+%forgemeta
+Release:        1%{?dist}
+Summary:        A manga reader for GNOME
+
+BuildArch:      noarch
+
+License:        GPL-3.0-or-later
+URL:            https://apps.gnome.org/Komikku/
+Source0:        https://codeberg.org/valos/%{appname}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Patch0:         dependencies.patch
+
+BuildRequires:  desktop-file-utils
+BuildRequires:  appstream
+BuildRequires:  intltool
+BuildRequires:  libappstream-glib
+BuildRequires:  meson >= 0.59.0
+BuildRequires:  python3-devel >= 3.8
+BuildRequires:  blueprint-compiler
+BuildRequires:  cmake
+
+BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 1.35.9
+BuildRequires:  pkgconfig(gtk4) >= %{gtk4_version}
+BuildRequires:  pkgconfig(libadwaita-1) >= %{libadwaita_version}
+BuildRequires:  pkgconfig(gtksourceview-5)
+
+Requires:       hicolor-icon-theme
+Requires:       gtk4 >= %{gtk4_version}
+Requires:       libadwaita >= %{libadwaita_version}
+Requires:       libnotify
+Requires:       webkitgtk6.0
+Requires:       gtksourceview5
+Requires:       libsoup3
+Requires:       unar
+
+Requires:       python3-beautifulsoup4
+Requires:       python3-brotli
+Requires:       python3-cairo
+Requires:       python3-colorlog
+Requires:       python3-modern-colorthief
+Requires:       python3-cryptography
+Requires:       python3-curl_cffi
+Requires:       python3-dateparser  %dnl >= 1.1.4 | https://bugzilla.redhat.com/show_bug.cgi?id=2115204
+Requires:       python3-ebooklib
+Requires:       python3-emoji
+Requires:       python3-file-magic
+Requires:       python3-gobject
+Requires:       python3-jwt
+Requires:       python3-keyring >= 21.6.0
+Requires:       python3-lxml
+Requires:       python3-natsort
+Requires:       python3-piexif
+Requires:       python3-pillow
+Requires:       python3-pillow-heif
+Requires:       python3-pure-protobuf >= %{pure_protobuf_version}
+Requires:       python3-pypdf
+Requires:       python3-pytesseract
+Requires:       python3-pytz
+Requires:       python3-rarfile
+Requires:       python3-requests
+Requires:       python3-tzlocal
+Requires:       python3-unidecode
+
+Recommends:     tesseract
+Recommends:     tesseract-langpack-eng
+
+%description
+Komikku is a manga reader for GNOME. It focuses on providing a clean, intuitive
+and adaptive interface.
+
+Keys features
+
+* Online reading from dozens of servers
+* Offline reading of downloaded comics
+* Categories to organize your library
+* RTL, LTR, Vertical and Webtoon reading modes
+* Several types of navigation:
+  * Keyboard arrow keys
+  * Right and left navigation layout via mouse click or tapping
+    (touchpad/touch screen)
+  * Mouse wheel
+  * 2-fingers swipe gesture (touchpad)
+  * Swipe gesture (touch screen)
+* Automatic update of comics
+* Automatic download of new chapters
+* Reading history
+* Light and dark themes
+
+%prep
+%autosetup -n %{name} -p1
+
+%build
+%meson
+%meson_build
+
+
+%install
+%meson_install
+%find_lang %{name}
+
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
+
+
+%files -f %{name}.lang
+%license LICENSES/*
+%doc README.md
+%{_bindir}/%{name}
+%{_datadir}/%{name}/
+%{_datadir}/applications/*.desktop
+%{_datadir}/dbus-1/services/%{uuid}.service
+%{_datadir}/glib-2.0/schemas/*.gschema.xml
+%{_datadir}/icons/hicolor/scalable/*/*.svg
+%{_datadir}/icons/hicolor/symbolic/*/*.svg
+%{_metainfodir}/*.xml
+%{python3_sitelib}/%{name}/
+
+
+%changelog
+* Sun Dec 06 2026 Yuri Bugelli <yuri@yuribugelli.it> - 51.6.0-1
+- Refresh dependency patch for upstream 51.6.0
+
+* Sun Nov 15 2026 Yuri Bugelli <yuri@yuribugelli.it> - 51.4.0-1
+- Bump version to 51.4.0
+
+* Wed Nov 11 2026 Yuri Bugelli <yuri@yuribugelli.it> - 51.3.0-2
+- Fix depreceted dependencies
+
+* Thu Jul 11 2024 Trung Lê <8@tle.id.au> - 1.51.1-0
+- Initial RPM package

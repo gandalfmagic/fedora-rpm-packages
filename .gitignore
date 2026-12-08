@@ -1,0 +1,11 @@
+# Generated RPM build products
+**/rpmbuild/
+**/.copr_resultdir/
+**/*.rpm
+
+# Local editor state
+.vscode/
+!.vscode/tasks.json
+COPR-MIGRATION.md
+Copilot-Processing.md
+plan/
