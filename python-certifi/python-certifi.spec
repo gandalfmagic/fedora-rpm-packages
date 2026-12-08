@@ -53,7 +53,6 @@ instead. For more details on this system, see the ca-certificates package.
 
 This package provides the Python 3 certifi library.
 
-
 %prep
 %autosetup -p1
 

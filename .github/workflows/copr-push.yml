@@ -19,10 +19,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Install COPR CLI
-        run: dnf -y install copr-cli
+        run: dnf -y install copr-cli git
 
       - name: Configure COPR credentials
         env:
@@ -37,8 +37,14 @@ jobs:
         env:
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
           GITHUB_BRANCH: ${{ github.ref_name }}
+          GITHUB_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
         run: |
-          changed=$(git diff --name-only HEAD^ HEAD | cut -d/ -f1 | sort -u)
+          if [[ "$GITHUB_BEFORE" =~ ^0+$ ]] || ! git cat-file -e "${GITHUB_BEFORE}^{commit}" 2>/dev/null; then
+            changed=$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | cut -d/ -f1 | sort -u)
+          else
+            changed=$(git diff --name-only "$GITHUB_BEFORE" "$GITHUB_SHA" | cut -d/ -f1 | sort -u)
+          fi
           python3 - "$changed" <<'PY'
           import json
           import os
