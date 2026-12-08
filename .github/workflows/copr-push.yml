@@ -9,20 +9,30 @@ concurrency:
   group: copr-push-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   submit:
     runs-on: ubuntu-latest
     container:
       image: quay.io/fedora/fedora:latest
-    env:
-      GIT_DEFAULT_HASH: sha256
     steps:
+      - name: Install Git and COPR CLI
+        run: dnf -y install git copr-cli
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Install COPR CLI
-        run: dnf -y install copr-cli git
+      - name: Detect changed files
+        id: changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
+        with:
+          list-files: json
+          filters: |
+            changed:
+              - '**'
 
       - name: Configure COPR credentials
         env:
@@ -37,21 +47,19 @@ jobs:
         env:
           GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
           GITHUB_BRANCH: ${{ github.ref_name }}
-          GITHUB_BEFORE: ${{ github.event.before }}
-          GITHUB_SHA: ${{ github.sha }}
+          CHANGED_FILES: ${{ steps.changes.outputs.changed_files }}
         run: |
-          if [[ "$GITHUB_BEFORE" =~ ^0+$ ]] || ! git cat-file -e "${GITHUB_BEFORE}^{commit}" 2>/dev/null; then
-            changed=$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | cut -d/ -f1 | sort -u)
-          else
-            changed=$(git diff --name-only "$GITHUB_BEFORE" "$GITHUB_SHA" | cut -d/ -f1 | sort -u)
-          fi
-          python3 - "$changed" <<'PY'
+          python3 <<'PY'
           import json
           import os
           import subprocess
-          import sys
 
-          changed = set(filter(None, sys.argv[1].splitlines()))
+          changed = {
+              filename.split("/", 1)[0]
+              for filename in json.loads(os.environ["CHANGED_FILES"])
+              if "/" in filename
+          }
+
           packages = json.loads(subprocess.check_output(
               ["python3", "scripts/package-matrix.py"],
               text=True,
