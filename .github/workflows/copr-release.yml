@@ -12,6 +12,8 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
     outputs:
       packages: ${{ steps.matrix.outputs.packages }}
     steps:
@@ -22,6 +24,8 @@ jobs:
 
   submit:
     needs: discover
+    env:
+      GIT_DEFAULT_HASH: sha256
     runs-on: ubuntu-latest
     container:
       image: quay.io/fedora/fedora:latest
