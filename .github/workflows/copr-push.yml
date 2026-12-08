@@ -17,7 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          ref: main
+          fetch-depth: 0
       - id: changed
         run: |
           changed=$(git diff --name-only HEAD^ HEAD | cut -d/ -f1 | sort -u)
@@ -47,6 +48,9 @@ jobs:
       matrix: ${{ fromJSON(needs.discover.outputs.packages) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Install COPR CLI
         run: dnf -y install copr-cli
       - name: Configure COPR credentials
