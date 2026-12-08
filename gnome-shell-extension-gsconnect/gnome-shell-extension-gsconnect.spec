@@ -6,7 +6,7 @@
 
 Name:           gnome-shell-extension-gsconnect
 Version:        74
-Release:        0.1%{?dist}
+Release:        1%{?dist}
 Summary:        KDE Connect implementation for GNOME Shell
 
 License:        GPL-2.0-or-later
@@ -157,7 +157,10 @@ appstream-util validate-relax --nonet \
 
 
 %changelog
-* Thu Jul 16 2026 Iuri Bugelli <yuri.bugelli@gmail.com> - 72-3
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 74-1
+- Update to 74
+
+* Thu Jul 16 2026 Yuri Bugelli <yuri@yuribugelli.it> - 73-1
 - Update to 73
 
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 72-3

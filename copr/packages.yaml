@@ -34,9 +34,6 @@ packages:
   - name: jdownloader2
     subdir: jdownloader2
     spec: jdownloader2.spec
-  - name: joplin
-    subdir: joplin
-    spec: joplin.spec
   - name: karere
     subdir: karere
     spec: karere.spec

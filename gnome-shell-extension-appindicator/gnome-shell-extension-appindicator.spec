@@ -4,8 +4,7 @@
 Name: gnome-shell-extension-appindicator
 Version: 66
 %forgemeta
-#Release: %autorelease
-Release: 0.1
+Release: 1%{?dist}
 Summary: AppIndicator/KStatusNotifierItem support for GNOME Shell
 BuildArch: noarch
 
@@ -38,7 +37,8 @@ You can use gnome-tweaks (additional package) or run in terminal:
 
 %prep
 %forgeautosetup -p1
-jq '.version = %{version}' metadata.json > metadata.tmp && mv metadata.tmp metadata.json
+jq '.version = %{version} | ."version-name" = "%{version}"' \
+    metadata.json > metadata.tmp && mv metadata.tmp metadata.json
 
 
 %build
@@ -61,4 +61,5 @@ rm %{buildroot}%{_datadir}/glib-2.0/schemas/gschemas.compiled
 
 
 %changelog
-%autochangelog
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 66-1
+- Initial package

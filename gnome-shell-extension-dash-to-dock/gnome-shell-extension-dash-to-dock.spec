@@ -5,7 +5,7 @@
 
 Name:           gnome-shell-extension-dash-to-dock
 Version:        111
-Release:        0.1
+Release:        1%{?dist}
 Summary:        Dock for the Gnome Shell by micxgx@gmail.com
 
 License:        GPL-2.0-or-later
@@ -88,4 +88,5 @@ fi
 
 
 %changelog
-%autochangelog
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 111-1
+- Initial package

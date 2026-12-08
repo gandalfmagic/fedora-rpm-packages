@@ -43,4 +43,5 @@ glib-compile-schemas --dry-run --strict %{buildroot}%{_datadir}/glib-2.0/schemas
 %{_datadir}/gnome-shell/search-providers/com.mattjakeman.ExtensionManager.search-provider.ini
 
 %changelog
-%autochangelog
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 0.7.0-1
+- Initial package

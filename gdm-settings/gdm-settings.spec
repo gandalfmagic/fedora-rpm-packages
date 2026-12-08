@@ -3,7 +3,7 @@
 
 Name:      gdm-settings
 Version:   5.0
-Release:   %autorelease
+Release:   1%{?dist}
 Summary:   A settings app for Gnome Login Manager (GDM)
 BuildArch: noarch
 
@@ -84,4 +84,5 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/%{uuid}.desktop
 %{python3_sitelib}/gdms
 
 %changelog
-%autochangelog
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 5.0-1
+- Initial package

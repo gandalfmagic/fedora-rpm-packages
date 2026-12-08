@@ -1,11 +1,11 @@
 %global debug_package %{nil}
 %global instdir %{_prefix}/lib/%{name}
 %global appid com.syntevo.SmartGit
-%global upstream_version 26_1_057
+%global upstream_version 26_2_029
 
 Name:           smartgit
-Version:        26.1.057
-Release:        2%{?dist}
+Version:        26.2.029
+Release:        1%{?dist}
 Summary:        Graphical Git client
 License:        LicenseRef-proprietary
 URL:            https://www.smartgit.dev/
@@ -68,8 +68,11 @@ fi
 %{_datadir}/icons/hicolor/*/apps/smartgit.*
 
 %changelog
-* Sun Nov 08 2026 Yuri <yuri@localhost> - 26.1.057-2
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 26.2.029-1
+- Update to 26.2.029
+
+* Sun Nov 08 2026 Yuri Bugelli <yuri@yuribugelli.i> - 26.1.057-2
 - Use system Git to avoid dependencies on obsolete OpenSSL 1.1 libraries
 
-* Sun Nov 08 2026 Yuri <yuri@localhost> - 26.1.057-1
+* Sun Nov 08 2026 Yuri Bugelli <yuri@yuribugelli.i> - 26.1.057-1
 - Initial RPM package

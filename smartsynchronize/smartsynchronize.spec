@@ -1,16 +1,15 @@
 %global debug_package %{nil}
 %global instdir %{_prefix}/lib/%{name}
 %global appid com.syntevo.SmartSynchronize
-%global upstream_version 4_6_3
+%global upstream_version 4_7_0
 
 Name:           smartsynchronize
-Version:        4.6.3
+Version:        4.7.0
 Release:        1%{?dist}
 Summary:        Visual file and directory comparison and synchronization tool
 License:        LicenseRef-proprietary
 URL:            https://www.syntevo.com/smartsynchronize/
-Source0:        https://downloads.syntevo.com/downloads/smartsynchronize/smartsynchronize-linux-%{upstream_version}.tar.gz
-
+Source0:        https://download.syntevo.com/smartsynchronize/smartsynchronize-%{upstream_version}-linux-amd64.tar.gz
 ExclusiveArch:  x86_64
 Requires:       gtk3
 
@@ -62,5 +61,8 @@ fi
 %{_datadir}/icons/hicolor/*/apps/smartsynchronize.*
 
 %changelog
-* Sun Nov 08 2026 Yuri <yuri@localhost> - 4.6.3-1
+* Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 4.7.0-1
+- Update to 4.7.0
+
+* Sun Nov 08 2026 Yuri Bugelli <yuri@yuribugelli.i> - 4.6.3-1
 - Initial RPM package
