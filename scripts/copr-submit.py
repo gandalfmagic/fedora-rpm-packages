@@ -98,7 +98,7 @@ def main() -> int:
 
     for package in selected:
         subdir = package["directory"]
-        spec = args.spec if args.spec and len(selected) == 1 else Path(package["spec"]).name
+        spec = args.spec if args.spec and len(selected) == 1 else package["spec_name"]
         run(
             [
                 "copr-cli",
