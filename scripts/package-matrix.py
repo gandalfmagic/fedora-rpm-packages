@@ -55,7 +55,6 @@ def check_packages(packages: list[dict[str, str]]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--format", choices=("json", "github"), default="json")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
@@ -65,10 +64,7 @@ def main() -> int:
         print(f"Validated {len(packages)} package specs")
         return 0
 
-    if args.format == "github":
-        print(json.dumps({"include": packages}, sort_keys=True))
-    else:
-        print(json.dumps(packages, indent=2, sort_keys=True))
+    print(json.dumps(packages, indent=2, sort_keys=True))
     return 0
 
 

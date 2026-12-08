@@ -10,53 +10,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  discover:
-    runs-on: ubuntu-latest
-    env:
-      GIT_DEFAULT_HASH: sha256
-    outputs:
-      packages: ${{ steps.changed.outputs.packages }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
-      - id: changed
-        run: |
-          changed=$(git diff --name-only HEAD^ HEAD | cut -d/ -f1 | sort -u)
-          packages=$(python3 - "$changed" <<'PY'
-          import json
-          import subprocess
-          import sys
-          changed = set(filter(None, sys.argv[1].splitlines()))
-          all_packages = json.loads(subprocess.check_output(
-              ["python3", "scripts/package-matrix.py", "--format", "github"],
-              text=True,
-          ))["include"]
-          selected = [item for item in all_packages if item["directory"] in changed]
-          print(json.dumps({"include": selected}, sort_keys=True), end="")
-          PY
-          )
-          echo "packages=$packages" >> "$GITHUB_OUTPUT"
-
   submit:
-    needs: discover
-    env:
-      GIT_DEFAULT_HASH: sha256
-    if: ${{ needs.discover.outputs.packages != '{"include":[]}' }}
     runs-on: ubuntu-latest
     container:
       image: quay.io/fedora/fedora:latest
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.discover.outputs.packages) }}
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 0
+          fetch-depth: 2
+
       - name: Install COPR CLI
         run: dnf -y install copr-cli
+
       - name: Configure COPR credentials
         env:
           COPR_API_TOKEN_FILE: ${{ secrets.COPR_API_TOKEN_FILE }}
@@ -65,12 +32,42 @@ jobs:
           mkdir -p ~/.config
           printf '%s' "$COPR_API_TOKEN_FILE" > ~/.config/copr
           chmod 600 ~/.config/copr
-      - name: Submit package
+
+      - name: Submit changed SCM packages
+        env:
+          GITHUB_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          GITHUB_BRANCH: ${{ github.ref_name }}
         run: |
-          python3 scripts/copr-submit.py \
-            --project gandalfmagic/fedora-rpm-packages \
-            --clone-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" \
-            --branch "${GITHUB_REF_NAME}" \
-            --spec "${{ matrix.spec }}" \
-            --package "${{ matrix.name }}" \
-            --nowait
+          changed=$(git diff --name-only HEAD^ HEAD | cut -d/ -f1 | sort -u)
+          python3 - "$changed" <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+
+          changed = set(filter(None, sys.argv[1].splitlines()))
+          packages = json.loads(subprocess.check_output(
+              ["python3", "scripts/package-matrix.py"],
+              text=True,
+          ))
+
+          for package in packages:
+              if package["directory"] not in changed:
+                  continue
+              subprocess.run([
+                  "copr-cli",
+                  "buildscm",
+                  "gandalfmagic/fedora-rpm-packages",
+                  "--clone-url",
+                  os.environ["GITHUB_REPOSITORY_URL"],
+                  "--commit",
+                  os.environ["GITHUB_BRANCH"],
+                  "--subdir",
+                  package["directory"],
+                  "--spec",
+                  package["spec_name"],
+                  "--enable-net",
+                  "on",
+                  "--nowait",
+              ], check=True)
+          PY

@@ -193,7 +193,7 @@ main() {
 
   parse_arguments "$@"
   if [[ $action == list ]]; then
-    python3 "$REPO_ROOT/scripts/package-matrix.py" --format json
+    python3 "$REPO_ROOT/scripts/package-matrix.py"
     return
   fi
 
