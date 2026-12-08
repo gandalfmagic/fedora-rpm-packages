@@ -14,25 +14,25 @@ Requirements:
 List packages:
 
 ```bash
-./build-rpm.sh --list
+./scripts/build-rpm.sh --list
 ```
 
 Validate package discovery and spec parsing:
 
 ```bash
-./build-rpm.sh --check
+./scripts/build-rpm.sh --check
 ```
 
 Build one package:
 
 ```bash
-./build-rpm.sh ./gdm-settings
+./scripts/build-rpm.sh ./gdm-settings
 ```
 
 Pass RPM macros to spectool, build dependencies, and rpmbuild:
 
 ```bash
-./build-rpm.sh ./package-directory --vars MACRO_NAME=value
+./scripts/build-rpm.sh ./package-directory --vars MACRO_NAME=value
 ```
 
 Local builds persist in `PACKAGE/rpmbuild/`; all generated RPM files and build directories
@@ -55,8 +55,7 @@ Create the project:
 ```bash
 copr-cli create fedora-rpm-packages \
   --chroot fedora-rawhide-x86_64 \
-  --chroot fedora-43-x86_64 \
-  --chroot fedora-42-x86_64
+  --chroot fedora-45-x86_64
 ```
 
 Configure `~/.config/copr` using an API token downloaded from the COPR API page. Do not
