@@ -24,6 +24,7 @@ def discover_packages() -> list[dict[str, str]]:
                 "name": directory.name,
                 "directory": directory.name,
                 "spec": spec.relative_to(ROOT).as_posix(),
+                "spec_name": spec.name,
                 "build_method": "mock_scm",
             }
         )

@@ -16,14 +16,18 @@ ExclusiveArch:  x86_64
 BuildRequires:  blueprint-compiler
 BuildRequires:  cargo
 BuildRequires:  cmake
+BuildRequires:  atk-devel
+BuildRequires:  at-spi2-core-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
 BuildRequires:  gtk4-devel
 BuildRequires:  libadwaita-devel
 BuildRequires:  libepoxy-devel
+BuildRequires:  libXcomposite-devel
 BuildRequires:  meson
 BuildRequires:  ninja-build
+BuildRequires:  nss-devel
 BuildRequires:  patchelf
 BuildRequires:  unzip
 
