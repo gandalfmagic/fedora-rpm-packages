@@ -8,11 +8,7 @@ Summary:	Disable the screen saver and auto suspend in gnome shell
 # Automatically converted from old format: GPLv2 - review is highly recommended.
 License:	GPL-2.0-only
 URL:		https://github.com/eonpatapon/gnome-shell-extension-caffeine
-%if 0%{?shortcommit:1}
-Source0:	https://github.com/eonpatapon/%{name}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
-%else
-Source0:	https://github.com/eonpatapon/%{name}/archive/v%{version}.tar.gz#/%{name}-v%{version}.tar.gz
-%endif
+Source0:	https://github.com/eonpatapon/%{name}/archive/v%{version}.tar.gz#/gnome-shell-extension-caffeine-%{version}.tar.gz
 
 BuildArch:	noarch
 
@@ -26,7 +22,7 @@ is also enabled if a full screen application is running, and can be configured
 to disable gnome shell's night light as well.
 
 %prep
-%autosetup %{?commit:-n %{name}-%{commit}}
+%autosetup -n %{name}-%{version}
 
 %install
 pushd %{extdir}
