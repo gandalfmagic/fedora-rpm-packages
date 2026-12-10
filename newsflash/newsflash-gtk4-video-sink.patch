@@ -1,0 +1,16 @@
+diff --git a/src/media/video_player.rs b/src/media/video_player.rs
+index afa195f..b55d888 100644
+--- a/src/media/video_player.rs
++++ b/src/media/video_player.rs
+@@ -96,6 +96,11 @@ mod imp {
+                 return;
+             };
+ 
++            match gst::ElementFactory::make("gtk4paintablesink").build() {
++                Ok(video_sink) => player.set_video_sink(Some(&video_sink)),
++                Err(error) => tracing::warn!(?error, "failed to create GTK4 video sink"),
++            }
++
+             tracing::trace!("bind player volume");
+             App::default()
+                 .bind_property("volume", &player, "volume")
