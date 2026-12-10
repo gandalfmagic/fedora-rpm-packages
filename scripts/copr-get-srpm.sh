@@ -8,8 +8,8 @@ repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$repo_root"
 
 spec_count=$(find . -mindepth 2 -maxdepth 2 -type f -name '*.spec' | wc -l)
-[[ $spec_count -eq 16 ]] || {
-  printf 'Expected 16 package specs, found %s\n' "$spec_count" >&2
+[[ $spec_count -eq 18 ]] || {
+  printf 'Expected 18 package specs, found %s\n' "$spec_count" >&2
   exit 1
 }
 

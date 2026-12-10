@@ -35,8 +35,8 @@ def check_packages(packages: list[dict[str, str]]) -> None:
     names = [package["name"] for package in packages]
     if len(names) != len(set(names)):
         raise SystemExit("duplicate package names detected")
-    if len(packages) != 16:
-        raise SystemExit(f"expected 16 package directories, found {len(packages)}")
+    if len(packages) != 18:
+        raise SystemExit(f"expected 18 package directories, found {len(packages)}")
     for package in packages:
         spec = ROOT / package["spec"]
         if not spec.is_file():
