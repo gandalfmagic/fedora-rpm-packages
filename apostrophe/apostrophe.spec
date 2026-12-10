@@ -1,8 +1,9 @@
 %global appid org.gnome.gitlab.somas.Apostrophe
 
 Name:           apostrophe
+Epoch:          1
 Version:        3.5
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Distraction-free Markdown editor
 
 BuildArch:      noarch
@@ -76,6 +77,9 @@ glib-compile-schemas --dry-run --strict %{buildroot}%{_datadir}/glib-2.0/schemas
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Thu Dec 10 2026 Yuri Bugelli <yuri@yuribugelli.it> - 1:3.5-4
+- Add an epoch to supersede Fedora's Apostrophe removal metadata
+
 * Thu Dec 10 2026 Yuri Bugelli <yuri@yuribugelli.it> - 3.5-3
 - Translate the legacy MathJax option to Fedora Pandoc CLI syntax
 
