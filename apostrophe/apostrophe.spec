@@ -3,7 +3,7 @@
 Name:           apostrophe
 Epoch:          1
 Version:        3.5
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Distraction-free Markdown editor
 
 BuildArch:      noarch
@@ -38,8 +38,10 @@ Requires:       python3-chardet
 Requires:       python3-gobject
 Requires:       pandoc
 Requires:       python3-regex
-Requires:       python3-weasyprint
 Requires:       webkitgtk6.0
+Requires:       weasyprint
+Suggests:       texlive-dvipng
+Suggests:       texlive-xetex
 
 %description
 Apostrophe is a distraction-free Markdown editor for GNOME. It supports live
@@ -77,6 +79,10 @@ glib-compile-schemas --dry-run --strict %{buildroot}%{_datadir}/glib-2.0/schemas
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Thu Dec 10 2026 Yuri Bugelli <yuri@yuribugelli.it> - 1:3.5-5
+- Decode byte input before Pandoc exports and require the WeasyPrint CLI
+- Add weak TeX dependencies for inline math and XeLaTeX export
+
 * Thu Dec 10 2026 Yuri Bugelli <yuri@yuribugelli.it> - 1:3.5-4
 - Add an epoch to supersede Fedora's Apostrophe removal metadata
 

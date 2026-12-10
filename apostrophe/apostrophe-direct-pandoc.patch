@@ -16,7 +16,7 @@ index 4bc8138..bf625d2 100644
  from gi.overrides.Pango import Pango
  
  gi.require_version('Gtk', '4.0')
-@@ -126,14 +126,23 @@ def get_char_width(widget):
+@@ -126,14 +126,25 @@ def get_char_width(widget):
          widget.get_pango_context().get_metrics().get_approximate_char_width())
  
  
@@ -24,6 +24,8 @@ index 4bc8138..bf625d2 100644
 +def pandoc_convert(text, fr=None, to="html5", args=None, outputfile=None):
      if not fr:
          fr = Settings.new().get_value('input-format').get_string() or "markdown"
++    if isinstance(text, bytes):
++        text = text.decode("utf-8")
 +    args = list(args or [])
 +    args = [
 +        "--mathjax" if arg == "--math-method=mathjax" else arg
