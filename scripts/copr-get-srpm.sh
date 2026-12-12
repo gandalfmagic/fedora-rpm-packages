@@ -7,12 +7,6 @@ spec_path=${2:?spec is required}
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$repo_root"
 
-spec_count=$(find . -mindepth 2 -maxdepth 2 -type f -name '*.spec' | wc -l)
-[[ $spec_count -eq 18 ]] || {
-  printf 'Expected 18 package specs, found %s\n' "$spec_count" >&2
-  exit 1
-}
-
 spec_file=$(realpath "$spec_path")
 [[ $spec_file == "$repo_root/"* ]] || {
   printf 'Spec is outside the repository: %s\n' "$spec_path" >&2
@@ -23,11 +17,18 @@ spec_file=$(realpath "$spec_path")
   exit 1
 }
 
+# Each package directory must contain exactly one spec file.
+spec_dir=$(dirname "$spec_file")
+spec_count=$(find "$spec_dir" -mindepth 1 -maxdepth 1 -type f -name '*.spec' | wc -l)
+[[ $spec_count -eq 1 ]] || {
+  printf 'Expected exactly one spec in %s, found %s\n' "$spec_dir" "$spec_count" >&2
+  exit 1
+}
+
 mkdir -p "$outdir"
 topdir=$(mktemp -d)
 mkdir -p "$topdir"/{SPECS,SOURCES,BUILD,BUILDROOT,RPMS,SRPMS}
 cp "$spec_file" "$topdir/SPECS/"
-spec_dir=$(dirname "$spec_file")
 
 if [[ -d $spec_dir/SOURCES ]]; then
   cp -a "$spec_dir/SOURCES/." "$topdir/SOURCES/"

@@ -32,11 +32,18 @@ def discover_packages() -> list[dict[str, str]]:
 
 
 def check_packages(packages: list[dict[str, str]]) -> None:
+    if not packages:
+        raise SystemExit("no package directories discovered")
     names = [package["name"] for package in packages]
     if len(names) != len(set(names)):
         raise SystemExit("duplicate package names detected")
-    if len(packages) != 18:
-        raise SystemExit(f"expected 18 package directories, found {len(packages)}")
+    for directory in sorted(path for path in ROOT.iterdir() if path.is_dir()):
+        if directory.name.startswith("."):
+            continue
+        spec_files = sorted(directory.glob("*.spec"))
+        if len(spec_files) > 1:
+            listed = ", ".join(spec.name for spec in spec_files)
+            raise SystemExit(f"{directory.name}: expected one spec file, found: {listed}")
     for package in packages:
         spec = ROOT / package["spec"]
         if not spec.is_file():

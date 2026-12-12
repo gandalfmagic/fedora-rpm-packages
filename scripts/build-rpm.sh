@@ -6,7 +6,10 @@
 set -euo pipefail
 
 readonly SCRIPT_NAME="${0##*/}"
-readonly RPM_IMAGE="${RPM_IMAGE:-fedora-rpmbuild}"
+
+# get fedora release version
+readonly FEDORA_RELEASE=$(rpm -E %fedora)
+readonly RPM_IMAGE="fedora:${FEDORA_RELEASE}"
 readonly SCRIPT_PATH=$(realpath "$0")
 readonly SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
 readonly REPO_ROOT=$(dirname "$SCRIPT_DIR")
