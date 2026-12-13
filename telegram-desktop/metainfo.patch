@@ -1,0 +1,15 @@
+diff --git a/lib/xdg/org.telegram.desktop.metainfo.xml b/lib/xdg/org.telegram.desktop.metainfo.xml
+--- a/lib/xdg/org.telegram.desktop.metainfo.xml
++++ b/lib/xdg/org.telegram.desktop.metainfo.xml
+@@ -70,10 +70,10 @@
+         <display_length compare="ge">480</display_length>
+         <internet>always</internet>
+         <!-- on-screen keyboards are too big for current minimal display height -->
+-        <control>keyboard</control>
+     </requires>
+     <supports>
+         <control>pointing</control>
++        <control>keyboard</control>
+         <control>touch</control>
+     </supports>
+     <content_rating type="oars-1.1">
