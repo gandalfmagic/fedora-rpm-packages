@@ -1,0 +1,157 @@
+From f006f631c39f23adafc7c38f8f1154045478f9f1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Ball=C3=B3=20Gy=C3=B6rgy?= <ballogyor@gmail.com>
+Date: Fri, 27 Nov 2026 23:58:17 +0100
+Subject: [PATCH] Add D-Bus activation support and a New Window action
+
+Register application actions for opening new windows and taking
+interactive or fullscreen screenshots. This allows desktop actions
+defined in the desktop file to work through D-Bus activation.
+
+Add a New Window entry to the main menus and bind Ctrl+N to it.
+Also document the --new-window command-line option.
+
+Present the active window when the application is activated instead
+of always creating a new one.
+---
+ data/help.txt             |  1 +
+ data/ui/image_sidebar.blp |  5 +++++
+ data/ui/welcome_page.blp  |  5 +++++
+ gradia/main.py            | 33 +++++++++++++++++++++++++++++++++
+ gradia/ui/ui_parts.py     |  1 +
+ 5 files changed, 45 insertions(+)
+
+diff --git a/data/help.txt b/data/help.txt
+index 084b7edf..863cd2f7 100644
+--- a/data/help.txt
++++ b/data/help.txt
+@@ -4,6 +4,7 @@ Usage: gradia [OPTIONS] [FILES...]
+ 
+ Options:
+   -h, --help                    Show this help message and exit
++  --new-window                  Open a new application window
+   --screenshot[=MODE]           Take a screenshot on startup
+                                 MODE can be:
+                                   INTERACTIVE (default) - Interactive screenshot
+diff --git a/data/ui/image_sidebar.blp b/data/ui/image_sidebar.blp
+index ae6d34b4..0a2275b2 100644
+--- a/data/ui/image_sidebar.blp
++++ b/data/ui/image_sidebar.blp
+@@ -257,6 +257,11 @@ menu app_menu {
+   }
+ 
+   section {
++    item {
++      label: _("_New Window");
++      action: "app.new-window";
++    }
++
+     item {
+       label: _("_Preferences");
+       action: "win.preferences";
+diff --git a/data/ui/welcome_page.blp b/data/ui/welcome_page.blp
+index 2244dbcc..936e7ede 100644
+--- a/data/ui/welcome_page.blp
++++ b/data/ui/welcome_page.blp
+@@ -90,6 +90,11 @@ template $GradiaWelcomePage: Adw.BreakpointBin {
+ 
+ menu app_menu {
+   section {
++    item {
++      label: _("_New Window");
++      action: "app.new-window";
++    }
++
+     item {
+       label: _("_Preferences");
+       action: "win.preferences";
+diff --git a/gradia/main.py b/gradia/main.py
+index 10cf43ca..92466bb0 100644
+--- a/gradia/main.py
++++ b/gradia/main.py
+@@ -59,6 +59,19 @@ def __init__(self, version: str):
+     def _on_startup(self, application):
+         logging.info("Application startup signal fired")
+ 
++        new_window_action = Gio.SimpleAction.new("new-window", None)
++        new_window_action.connect("activate", self._on_new_window)
++        self.add_action(new_window_action)
++        self.set_accels_for_action("app.new-window", ["<Primary>n"])
++
++        take_screenshot_action = Gio.SimpleAction.new("take-screenshot", None)
++        take_screenshot_action.connect("activate", self._on_take_screenshot)
++        self.add_action(take_screenshot_action)
++
++        take_fullscreen_screenshot_action = Gio.SimpleAction.new("take-fullscreen-screenshot", None)
++        take_fullscreen_screenshot_action.connect("activate", self._on_take_fullscreen_screenshot)
++        self.add_action(take_fullscreen_screenshot_action)
++
+         pin_action = Gio.SimpleAction.new("pin", GLib.VariantType.new("s"))
+         pin_action.connect("activate", self._on_pin_action)
+         self.add_action(pin_action)
+@@ -67,6 +80,17 @@ def _on_startup(self, application):
+         open_action.connect("activate", self._on_open_action)
+         self.add_action(open_action)
+ 
++    def _on_new_window(self, action, parameter):
++        self._open_window()
++
++    def _on_take_screenshot(self, action, parameter):
++        window = self._open_window()
++        window.import_manager.take_screenshot(Xdp.ScreenshotFlags.INTERACTIVE)
++
++    def _on_take_fullscreen_screenshot(self, action, parameter):
++        window = self._open_window()
++        window.import_manager.take_screenshot(Xdp.ScreenshotFlags(0))
++
+     def _on_pin_action(self, action: Gio.SimpleAction, parameter: Optional[GLib.Variant]) -> None:
+         if parameter is None:
+             logging.warning("'pin' action invoked without a path")
+@@ -100,6 +124,7 @@ def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
+         files_to_open = []
+         screenshot_file = None
+         ocr_file = None
++        new_window = "--new-window" in args
+         pin = "--pin" in args
+ 
+         for arg in args:
+@@ -135,6 +160,8 @@ def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
+                 self._open_window(file_path=path)
+         elif screenshot_file:
+             self._open_window(start_screenshot=screenshot_file)
++        elif new_window:
++            self._open_window()
+         else:
+             self.activate()
+ 
+@@ -162,6 +189,11 @@ def do_activate(self):
+         if stdin_path:
+             logging.debug(f"Opening window with stdin image path: {stdin_path}")
+             self._open_window(stdin_path)
++            return
++
++        window = self.get_active_window()
++        if window:
++            window.present()
+         else:
+             self._open_window(None)
+ 
+@@ -183,6 +215,7 @@ def _open_window(
+             start_screenshot=start_screenshot,
+         )
+         window.show()
++        return window
+ 
+     def _open_pin_window(self, file_path: Optional[str] = None):
+         logging.info(f"Opening pin window with file_path={file_path}")
+diff --git a/gradia/ui/ui_parts.py b/gradia/ui/ui_parts.py
+index e8c170c2..f3652874 100644
+--- a/gradia/ui/ui_parts.py
++++ b/gradia/ui/ui_parts.py
+@@ -132,6 +132,7 @@ def create(self):
+                 (_("Pan Down"), "<Ctrl>Down"),
+             ]),
+             (_("General"), [
++                (_("New Window"), "<Ctrl>N"),
+                 (_("Toggle Sidebar"), "F9"),
+                 (_("Keyboard Shortcuts"), "<Ctrl>question"),
+                 (_("Preferences"), "<Ctrl>comma"),
