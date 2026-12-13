@@ -1,0 +1,11 @@
+--- a/Telegram/ThirdParty/tgcalls/tgcalls/av1/SvtAv1Encoder.cpp
++++ b/Telegram/ThirdParty/tgcalls/tgcalls/av1/SvtAv1Encoder.cpp
+@@ -307,7 +307,7 @@
+         // tgcalls' camera and VideoToolbox codecs work in full-range NV12.
+         config.color_range = EB_CR_FULL_RANGE;
+         config.rtc = true;
+-        config.pred_structure = LOW_DELAY;
++        config.pred_structure = SVT_AV1_PRED_LOW_DELAY_P;
+         config.rate_control_mode = SVT_AV1_RC_MODE_CBR;
+         config.target_bit_rate = _targetBitrateBps;
+         config.intra_period_length = -1;
