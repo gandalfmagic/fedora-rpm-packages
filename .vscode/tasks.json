@@ -1,0 +1,111 @@
+{
+	"version": "2.0.0",
+	"inputs": [
+		{
+			"id": "rpmPackage",
+			"type": "pickString",
+			"description": "Package",
+			"options": [
+				"apostrophe",
+				"cryptomator",
+				"extension-manager",
+				"gdm-settings",
+				"gnome-shell-extension-appindicator",
+				"gnome-shell-extension-caffeine",
+				"gnome-shell-extension-dash-to-dock",
+				"gnome-shell-extension-gamemode",
+				"gnome-shell-extension-gsconnect",
+				"gnome-shell-extension-just-perfection",
+				"gradia",
+				"jdownloader2",
+				"karere",
+				"komikku",
+				"newsflash",
+				"python-certifi",
+				"python-pillow",
+				"refine",
+				"rewaita",
+				"smartgit",
+				"smartsynchronize"
+			]
+		}
+	],
+	"tasks": [
+		{
+			"label": "rpmbuild: Check Environment",
+			"type": "shell",
+			"command": "${workspaceFolder}/scripts/build-rpm.sh",
+			"args": [
+				"--check"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "rpmbuild: List Packages",
+			"type": "shell",
+			"command": "${workspaceFolder}/scripts/build-rpm.sh",
+			"args": [
+				"--list"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "rpmbuild: Build Package",
+			"type": "shell",
+			"command": "${workspaceFolder}/scripts/build-rpm.sh",
+			"args": [
+				"${workspaceFolder}/${input:rpmPackage}"
+			],
+			"dependsOn": "rpmbuild: Check Environment",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "copr: Check Authentication",
+			"type": "shell",
+			"command": "bash",
+			"args": ["-c", "command -v copr-cli >/dev/null && test -f \"$HOME/.config/copr\" && copr-cli whoami"],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "copr: Submit Package",
+			"type": "shell",
+			"command": "python3",
+			"args": [
+				"${workspaceFolder}/scripts/copr-submit.py",
+				"--package",
+				"${input:rpmPackage}",
+				"--check-pushed",
+				"--nowait"
+			],
+			"dependsOn": "copr: Check Authentication",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "copr: Submit All",
+			"type": "shell",
+			"command": "python3",
+			"args": [
+				"${workspaceFolder}/scripts/copr-submit.py",
+				"--all",
+				"--check-pushed",
+				"--nowait"
+			],
+			"dependsOn": "copr: Check Authentication",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "rpmbuild: Build All",
+			"type": "shell",
+			"command": "bash",
+			"args": ["-c", "python3 scripts/package-matrix.py | python3 -c 'import json,sys,subprocess; [subprocess.run([\"./scripts/build-rpm.sh\", p[\"directory\"]], check=True) for p in json.load(sys.stdin)]'"],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
