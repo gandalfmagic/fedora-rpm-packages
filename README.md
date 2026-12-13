@@ -9,7 +9,7 @@ is intentionally excluded from Git.
 Requirements:
 
 - Docker
-- A Docker image named `fedora-rpmbuild`
+- The matching official Fedora container image, for example `fedora:45`
 
 List packages:
 
@@ -28,6 +28,15 @@ Build one package:
 ```bash
 ./scripts/build-rpm.sh ./gdm-settings
 ```
+
+Test the latest package RPMs in a clean Fedora container:
+
+```bash
+./scripts/test-rpm.sh ./gdm-settings
+```
+
+This verifies that DNF can resolve and install all runtime dependencies without
+using the build container's state.
 
 Pass RPM macros to spectool, build dependencies, and rpmbuild:
 
