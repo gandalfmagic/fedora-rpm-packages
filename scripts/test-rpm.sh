@@ -11,17 +11,20 @@ readonly FEDORA_RELEASE
 readonly RPM_IMAGE="${RPM_IMAGE:-fedora:${FEDORA_RELEASE}}"
 SCRIPT_PATH="$(realpath "$0")"
 readonly SCRIPT_PATH
+SCRIPT_DIR="$(dirname "$SCRIPT_PATH")"
+readonly SCRIPT_DIR
 
 usage() {
   cat <<EOF
-Usage: ${SCRIPT_NAME} [workspace] [--check] [-h]
+Usage: ${SCRIPT_NAME} [workspace] [--enable-rpmfusion-free] [--check] [-h]
 
 Install the latest RPM build from a workspace in a clean Fedora container.
 
 Arguments:
-  workspace  Package directory containing rpmbuild/ (default: current directory)
-  --check    Validate the local Docker environment
-  -h, --help Show this help
+  workspace                 Package directory containing rpmbuild/ (default: current directory)
+  --enable-rpmfusion-free   Install and enable the RPM Fusion Free repository
+  --check                   Validate the local Docker environment
+  -h, --help                Show this help
 EOF
 }
 
@@ -34,12 +37,17 @@ fail() {
 parse_arguments() {
   workspace="$PWD"
   action="test"
+  enable_rpmfusion_free=false
   local positional_set=0
 
   while (($#)); do
     case "$1" in
       --check)
         action=check
+        shift
+        ;;
+      --enable-rpmfusion-free)
+        enable_rpmfusion_free=true
         shift
         ;;
       -h|--help)
@@ -116,9 +124,14 @@ run_container_test() {
 
   docker run --rm --init -i \
     --mount "type=bind,source=$rpm_root,target=/rpms,readonly,Z" \
+    --env "ENABLE_RPMFUSION_FREE=$enable_rpmfusion_free" \
     "$RPM_IMAGE" \
     bash -s -- "${container_rpms[@]}" <<'CONTAINER_SCRIPT'
 set -euo pipefail
+
+if [[ ${ENABLE_RPMFUSION_FREE:-false} == true ]]; then
+  dnf install -y "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
+fi
 
 dnf install -y "$@"
 
@@ -133,6 +146,7 @@ main() {
   local action
   local rpm_root
   local -a selected_rpms=()
+  local -a package_flags=()
 
   parse_arguments "$@"
 
@@ -141,6 +155,15 @@ main() {
   [[ $action == test ]] || return 0
 
   workspace=$(realpath "$workspace")
+
+  if [[ $enable_rpmfusion_free == false ]]; then
+    mapfile -t package_flags < <("$SCRIPT_DIR/rpm-package-options.sh" "${workspace##*/}")
+    for package_flag in "${package_flags[@]}"; do
+      [[ $package_flag == --enable-rpmfusion-free ]] &&
+        enable_rpmfusion_free=true
+    done
+  fi
+
   rpm_root="$workspace/rpmbuild/RPMS"
   [[ -d $rpm_root ]] ||
     fail "RPM output directory not found: $rpm_root"
