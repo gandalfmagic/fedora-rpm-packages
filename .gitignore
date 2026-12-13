@@ -4,8 +4,9 @@
 **/*.rpm
 
 # Local editor state
-.vscode/
-!.vscode/tasks.json
+.vscode/*
 COPR-MIGRATION.md
 Copilot-Processing.md
 plan/
+.claude/
+CLAUDE.md
