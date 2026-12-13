@@ -5,7 +5,7 @@
 %global pure_protobuf_version 2.0.0
 
 Name:           komikku
-Version:        51.6.0
+Version:        51.7.0
 %forgemeta
 Release:        1%{?dist}
 Summary:        A manga reader for GNOME
@@ -125,6 +125,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 
 %changelog
+* Sun Dec 13 2026 Yuri Bugelli <yuri@yuribugelli.it> - 51.7.0-1
+- Bump version to 51.7.0
+
 * Sun Dec 06 2026 Yuri Bugelli <yuri@yuribugelli.it> - 51.6.0-1
 - Refresh dependency patch for upstream 51.6.0
 
