@@ -1,7 +1,7 @@
 %global app_id com.gitbutler.app
 
 Name:           gitbutler
-Version:        0.23.5
+Version:        0.23.7
 Release:        1%{?dist}
 Summary:        Version control client backed by Git
 
@@ -140,5 +140,8 @@ appstreamcli validate --no-net --explain \
 
 
 %changelog
+* Sun Dec 27 2026 Yuri Bugelli <yuri@yuribugelli.it> - 0.23.7-1
+- Update to 0.23.7
+
 * Sun Dec 13 2026 Yuri Bugelli <yuri@yuribugelli.it> - 0.23.5-1
 - Initial package (converted from Arch Linux PKGBUILD)

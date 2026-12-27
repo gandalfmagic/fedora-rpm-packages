@@ -1,0 +1,55 @@
+--- a/PKG-INFO	2026-12-25 10:02:58.460777800 +0100
++++ b/PKG-INFO	2026-12-27 21:55:55.490337355 +0100
+@@ -31,7 +31,7 @@
+ Description-Content-Type: text/x-rst
+ License-File: LICENSE
+ Requires-Dist: texttable
+-Requires-Dist: pycryptodome>=3.20.0
++Requires-Dist: pycryptodomex>=3.20.0
+ Requires-Dist: brotli>=1.2.1; platform_python_implementation == "CPython"
+ Requires-Dist: brotlicffi>=1.2.1.0; platform_python_implementation == "PyPy"
+ Requires-Dist: psutil; sys_platform != "cygwin"
+--- a/py7zr/compressor.py	2026-12-25 10:02:50.461887000 +0100
++++ b/py7zr/compressor.py	2026-12-27 21:55:55.491897696 +0100
+@@ -35,8 +35,8 @@
+ import bcj
+ import inflate64
+ import pyppmd
+-from Crypto.Cipher import AES
+-from Crypto.Random import get_random_bytes
++from Cryptodome.Cipher import AES
++from Cryptodome.Random import get_random_bytes
+ 
+ from py7zr.callbacks import ArchiveCallback
+ from py7zr.exceptions import PasswordRequired, UnsupportedCompressionMethodError
+--- a/py7zr.egg-info/PKG-INFO	2026-12-25 10:02:58.440578000 +0100
++++ b/py7zr.egg-info/PKG-INFO	2026-12-27 21:55:55.490478150 +0100
+@@ -31,7 +31,7 @@
+ Description-Content-Type: text/x-rst
+ License-File: LICENSE
+ Requires-Dist: texttable
+-Requires-Dist: pycryptodome>=3.20.0
++Requires-Dist: pycryptodomex>=3.20.0
+ Requires-Dist: brotli>=1.2.1; platform_python_implementation == "CPython"
+ Requires-Dist: brotlicffi>=1.2.1.0; platform_python_implementation == "PyPy"
+ Requires-Dist: psutil; sys_platform != "cygwin"
+--- a/py7zr.egg-info/requires.txt	2026-12-25 10:02:58.441795300 +0100
++++ b/py7zr.egg-info/requires.txt	2026-12-27 21:55:55.490602320 +0100
+@@ -1,5 +1,5 @@
+ texttable
+-pycryptodome>=3.20.0
++pycryptodomex>=3.20.0
+ pyppmd<2.0.0,>=1.3.2
+ pybcj>=1.0.6
+ multivolumefile>=0.2.3
+--- a/pyproject.toml	2026-12-25 10:02:50.461887000 +0100
++++ b/pyproject.toml	2026-12-27 21:55:55.490158844 +0100
+@@ -28,7 +28,7 @@
+ ]
+ dependencies = [
+       "texttable",
+-      "pycryptodome>=3.20.0",
++      "pycryptodomex>=3.20.0",
+       'brotli>=1.2.1;platform_python_implementation=="CPython"',
+       'brotlicffi>=1.2.1.0;platform_python_implementation=="PyPy"',
+       'psutil;sys_platform!="cygwin"',

@@ -9,10 +9,10 @@
 %global optflags %(echo %{optflags} | sed 's/-g /-g1 /')
 
 # Last version containig cmake dependencies
-%global _last_full_release 7.5.2
+%global _last_full_release 7.5.4
 
 Name:    telegram-desktop
-Version: 7.5.3
+Version: 7.5.4
 Release: %autorelease
 
 # Application and 3rd-party modules licensing:
@@ -323,6 +323,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_metainfodir}/*.metainfo.xml
 
 %changelog
+* Sun Dec 27 2026 Yuri Bugelli <yuri@yuribugelli.it> - 7.5.4-1
+- Update to 7.5.4
+
 * Sun Dec 13 2026 Yuri Bugelli <yuri@yuribugelli.it> - 7.5.3-1
 - Update to 7.5.3
 - Select Telegram full source archives by the last full release variable

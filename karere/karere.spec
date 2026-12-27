@@ -1,15 +1,15 @@
 %global debug_package %{nil}
-%global cef_version 156.0.26
-%global cef_dir cef_binary_156.0.26+g8ea0c73+chromium-156.0.8078.88_linux64_minimal
+%global cef_version 156.0.31
+%global cef_dir cef_binary_156.0.31+ge603d97+chromium-156.0.8078.100_linux64_minimal
 
 Name:           karere
-Version:        4.6.5
+Version:        4.7.1
 Release:        1%{?dist}
 Summary:        Native WhatsApp desktop client
 License:        GPL-3.0-or-later
 URL:            https://github.com/tobagin/karere
 Source0:        https://github.com/tobagin/karere/archive/refs/tags/v%{version}.tar.gz#/karere-%{version}.tar.gz
-Source1:        https://github.com/tobagin/karere/releases/download/cef-156.0.26-proprietary-codecs-2/cef_binary_156.0.26%%2Bg8ea0c73%%2Bchromium-156.0.8078.88_linux64_minimal.zip#/cef_binary_156.0.26+g8ea0c73+chromium-156.0.8078.88_linux64_minimal.zip
+Source1:        https://github.com/tobagin/karere/releases/download/cef-156.0.31-proprietary-codecs/cef_binary_156.0.31%%2Bge603d97%%2Bchromium-156.0.8078.100_linux64_minimal.zip#/cef_binary_156.0.31+ge603d97+chromium-156.0.8078.100_linux64_minimal.zip
 
 ExclusiveArch:  x86_64
 
@@ -54,7 +54,7 @@ cp -a %{_builddir}/cef/%{cef_dir}/Release/. %{_builddir}/cef/
 cp -a %{_builddir}/cef/%{cef_dir}/Resources/. %{_builddir}/cef/
 chmod +x %{_builddir}/cef/chrome-sandbox
 cat > %{_builddir}/cef/archive.json <<'EOF'
-{"type":"minimal","name":"cef_binary_156.0.26+g8ea0c73+chromium-156.0.8078.88_linux64_minimal.tar.bz2","sha1":"0000000000000000000000000000000000000000"}
+{"type":"minimal","name":"cef_binary_156.0.31+ge603d97+chromium-156.0.8078.100_linux64_minimal.tar.bz2","sha1":"0000000000000000000000000000000000000000"}
 EOF
 
 # Vendor the locked crates so the actual build can run offline.
@@ -113,6 +113,9 @@ install -Dm644 "%{_builddir}/cef/%{cef_dir}/LICENSE.txt" \
 %{_datadir}/metainfo/io.github.tobagin.karere.metainfo.xml
 
 %changelog
+* Sun Dec 27 2026 Yuri Bugelli <yuri@yuribugelli.it> - 4.7.1-1
+- Update to 4.7.1
+
 * Sun Nov 08 2026 Yuri Bugelli <yuri@yuribugelli.i> - 4.3.5-2
 - Exclude CEF build cache and SDK sources from the runtime package
 

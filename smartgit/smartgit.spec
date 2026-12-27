@@ -1,10 +1,10 @@
 %global debug_package %{nil}
 %global instdir %{_prefix}/lib/%{name}
 %global appid com.syntevo.SmartGit
-%global upstream_version 26_2_029
+%global upstream_version 26_2_032
 
 Name:           smartgit
-Version:        26.2.029
+Version:        26.2.032
 Release:        1%{?dist}
 Summary:        Graphical Git client
 License:        LicenseRef-proprietary
@@ -68,6 +68,9 @@ fi
 %{_datadir}/icons/hicolor/*/apps/smartgit.*
 
 %changelog
+* Sun Dec 27 2026 Yuri Bugelli <yuri@yuribugelli.it> - 26.2.032-1
+- Update to 26.2.032
+
 * Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 26.2.029-1
 - Update to 26.2.029
 
