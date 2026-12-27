@@ -1,0 +1,25 @@
+--- a/update_resources.py	2026-10-29 20:56:31.000000000 +0100
++++ b/update_resources.py	2026-12-26 14:46:27.302704467 +0100
+@@ -426,10 +426,10 @@
+ 
+ 
+ def writeFreezeFile(qtApi: str):
+-    repo = pygit2.Repository(SRC_DIR)
+-    headCommit = repo.head.target
++    repo = pygit2.Repository(".")
++    head = repo.get(repo.head.target)
+ 
+-    buildDate = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d")
++    buildDate = datetime.datetime.fromtimestamp(head.commit_time).strftime("%Y-%m-%d %H:%M")
+     freezeText = textwrap.dedent(f"""\
+         # BEGIN_FREEZE_CONSTS
+         ####################################
+@@ -437,7 +437,7 @@
+         ####################################
+         0  # intentionally trip ruff so CI fails if this block is committed
+ 
+-        APP_FREEZE_COMMIT = "{headCommit}"
++        APP_FREEZE_COMMIT = "{head.id}"
+         APP_FREEZE_DATE = "{buildDate}"
+         APP_FREEZE_QT = "{qtApi.lower()}"
+         # END_FREEZE_CONSTS""")

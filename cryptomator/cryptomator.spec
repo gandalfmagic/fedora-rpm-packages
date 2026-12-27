@@ -1,15 +1,15 @@
 %global debug_package %{nil}
 
 # Keep these in sync with upstream packaging
-# NOTE: cryptomator's pom.xml sets <project.jdk.version>26</project.jdk.version>
-# and compiles with <release>26</release>, so the bundled build JDK must be >= 26.
-%global jdkver 26.0.2+10
-%global jdkver_url 26.0.2_10
-%global jdkmaj 26
-%global jfxver 25.0.3
+# NOTE: cryptomator's pom.xml sets <project.jdk.version>27</project.jdk.version>
+# and compiles with <release>27</release>, so the bundled build JDK must be >= 27.
+%global jdkver 27.0.1.1+4
+%global jdkver_url 27.0.1.1_4
+%global jdkmaj 27
+%global jfxver 25.0.5.1
 
 Name:           cryptomator
-Version:        1.19.7
+Version:        1.20.0
 Release:        1%{?dist}
 Summary:        Multiplatform transparent client-side encryption for cloud storage
 
@@ -96,7 +96,6 @@ cd target
 "$JAVA_HOME/bin/jpackage" \
   --type app-image \
   --runtime-image runtime \
-  --input libs \
   --module-path mods \
   --module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator \
   --dest . \
@@ -106,7 +105,8 @@ cd target
   --java-options "--enable-preview" \
   --java-options "--enable-native-access=javafx.graphics,org.cryptomator.jfuse.linux.amd64,org.cryptomator.jfuse.linux.aarch64,org.purejava.appindicator" \
   --java-options "-Xss5m" \
-  --java-options "-Xmx256m" \
+  --java-options "-Xms16m" \
+  --java-options "-Xmx128m" \
   --java-options "-Dfile.encoding=utf-8" \
   --java-options "-Djava.net.useSystemProxies=true" \
   --java-options "-Dcryptomator.adminConfigPath=/etc/cryptomator/config.properties" \
@@ -154,7 +154,7 @@ cp -a target/cryptomator/. %{buildroot}%{instdir}/
 install -Dm644 target/LICENSE.txt %{buildroot}%{_datadir}/licenses/%{name}/LICENSE.txt
 
 install -dm755 %{buildroot}%{_bindir}
-ln -s %{instdir}/bin/cryptomator %{buildroot}%{_bindir}/cryptomator
+ln -s ../lib/%{name}/bin/cryptomator %{buildroot}%{_bindir}/cryptomator
 
 %post
 /bin/touch --no-create %{_datadir}/icons/hicolor &>/dev/null || :
@@ -177,6 +177,9 @@ update-mime-database %{_datadir}/mime &>/dev/null || :
 %{_datadir}/licenses/%{name}/
 
 %changelog
+* Sun Dec 27 2026 Yuri Bugelli <yuri@yuribugelli.it> - 1.20.0-1
+- Update to 1.20.0
+
 * Tue Dec 08 2026 Yuri Bugelli <yuri@yuribugelli.it> - 1.19.7-1
 - Update to 1.19.7
 

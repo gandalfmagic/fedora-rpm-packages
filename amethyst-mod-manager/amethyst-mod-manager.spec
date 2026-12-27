@@ -1,7 +1,7 @@
 %global app_id io.github.Amethyst.ModManager
 
 Name:           amethyst-mod-manager
-Version:        2.6.5
+Version:        2.6.6
 Release:        1%{?dist}
 Summary:        Linux-native mod manager for a variety of games
 
@@ -136,5 +136,8 @@ popd >/dev/null
 
 
 %changelog
+* Sun Dec 27 2026 Yuri Bugelli <yuri@yuribugelli.it> - 2.6.6-1
+- Update to 2.6.6
+
 * Sun Dec 13 2026 Yuri Bugelli <yuri@yuribugelli.it> - 2.6.5-1
 - Initial package (converted from Arch Linux PKGBUILD)
